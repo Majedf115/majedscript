@@ -1,0 +1,134 @@
+{
+  "theme_and_archetype": {
+    "domain": "FiveM Qbcore Game Script - Cannabis Processing Lab & Laptop System",
+    "theme": "DARK",
+    "archetype": "Archetype 7 (Electric & Neon) combined with Retro-Futurism/Terminal Surface Strategy",
+    "description": "High-end cinematic hacker laptop for underground cartel tech. It must feel like an exclusive dark web operating system with tactical precision and glowing synthetic accents."
+  },
+  "design_principles": [
+    "Fusion over Imitation: Blend gritty criminal underground elements with ultra-sleek high-tech terminal interfaces.",
+    "Emotion First: The UI should make the player feel like a high-level kingpin operating an advanced cartel network.",
+    "Data Density: Use the 'Control Room' grid system to fit timers, stats, and market fluctuations seamlessly on one screen.",
+    "Negative Space: Ground the neon. Black-on-black layering creates depth so the toxic green accents pop intentionally without overwhelming the eye.",
+    "The Anti-Default Rule: Never use generic Bootstrap/Tailwind standard colors. Colors are meticulously crafted to fit the 'Cyber Green' aesthetic."
+  ],
+  "typography": {
+    "font_strategy": "The 'Editorial Future' paired with 'Terminal Data' approach.",
+    "headings": {
+      "family": "Unbounded, sans-serif",
+      "style": "tracking-tighter, font-black",
+      "usage": "Page titles, large stat numbers, and factory names."
+    },
+    "body_and_data": {
+      "family": "JetBrains Mono, monospace",
+      "style": "tracking-normal",
+      "usage": "Timers, market prices, plant stats, logs, and body text."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "labels": "text-xs uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "app_base": "#050505",
+      "surface_default": "#09090b",
+      "surface_raised": "#18181b",
+      "surface_glass": "bg-black/60 backdrop-blur-2xl"
+    },
+    "accents": {
+      "primary": "#00FF66",
+      "primary_hover": "#39FF14",
+      "secondary": "#10B981",
+      "muted": "#064E3B",
+      "warning": "#F59E0B",
+      "danger": "#EF4444"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B",
+      "accent": "#00FF66"
+    },
+    "borders": {
+      "default": "border-zinc-800/50",
+      "glow": "border-[#00FF66]/30",
+      "active": "border-[#00FF66]"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid (Mode B)",
+    "container": "w-full h-screen overflow-hidden bg-app_base flex",
+    "grid_system": {
+      "base": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 or gap-6",
+      "widgets": {
+        "summary": "col-span-1",
+        "primary_data": "col-span-2 row-span-2",
+        "feed_list": "col-span-1 row-span-2"
+      }
+    },
+    "spacing_scale": "Generous inner padding for components (p-6 or p-8) paired with tight grid gaps (gap-4). Never let text touch borders."
+  },
+  "surfaces": {
+    "strategy": "Retro-Futurism / Terminal Look with Glassmorphism",
+    "cards": "Flat background (bg-zinc-950), sharp 1px border (border-zinc-800/50). Hover state: slight border color shift to border-green-500/30 with a subtle drop-shadow-[0_0_8px_rgba(0,255,102,0.1)].",
+    "headers": "Crystal Glassmorphism: backdrop-blur-xl bg-black/60 with a 1px border-b border-white/10.",
+    "active_elements": "The 'Tracing Beam' effect for active factory queues or ready-to-harvest plants."
+  },
+  "component_strategies": {
+    "ui_library": "Shadcn UI (highly customized to remove Vercel-look)",
+    "charts": "Recharts for Market prices and Statistics.",
+    "notifications": "Sonner for terminal-style alerts. Toasts should look like system command lines (bg-black border-green-500).",
+    "icons": "Phosphor Icons (Duotone or Regular) or lucide-react. Prefer sharp, technical icons.",
+    "buttons": "Sharp corners (rounded-none or rounded-sm). Primary buttons use bg-[#00FF66] text-black hover:bg-[#39FF14]. Secondary buttons use bg-transparent border border-zinc-800 text-white hover:border-[#00FF66] hover:text-[#00FF66]."
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/9eba14df-0cd3-4a64-bb4a-9abcf49a9306/images/cddb6be73e54d90f0561c95462e384cdcdb76aed8a98fa225cc7df0b7977169b.png",
+      "description": "High-end cinematic 3D render of glowing green cannabis leaves inside a futuristic glass incubator.",
+      "usage": "Use as the desktop wallpaper/background of the laptop interface. Add a black/60 overlay so UI elements remain readable."
+    },
+    "factory_icon": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/9eba14df-0cd3-4a64-bb4a-9abcf49a9306/images/94fd34fbb5daf3513a0eb9b6c39144f2ed86d2264bcfb360e7106cfdf73c5acc.png",
+      "description": "Minimalist 3D futuristic factory with neon green accents.",
+      "usage": "Use in the Factories page as a visual anchor or empty state graphic."
+    },
+    "hash_oil_icon": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/9eba14df-0cd3-4a64-bb4a-9abcf49a9306/images/598538e24e70339b3924540aa63e5b8dba3cbfd639ed98a17d273a6d93262506.png",
+      "description": "Elegant glass vial filled with glowing green liquid.",
+      "usage": "Use as a thumbnail for the 'Hash Oil' recipe in the crafting menu."
+    },
+    "abstract_dark_tech": {
+      "url": "https://images.unsplash.com/photo-1684503830683-108f3e0fd03f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxkYXJrJTIwYWJzdHJhY3QlMjB0ZWNobm9sb2d5JTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3Nzk2NzcyNjV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Black background with wavy pattern.",
+      "usage": "Fallback subtle texture for data-heavy sections (e.g., Statistics or Market)."
+    }
+  },
+  "page_specific_guidelines": {
+    "desktop_shell": "The app should look like a fullscreen operating system (NUI). Fixed left/bottom sidebar for navigation (My Plants, Factories, Market, Stats, Notifications). Top bar for time, connection status, and player name.",
+    "my_plants": "Bento grid of plant cards. Use progress bars (Shadcn Progress) for Water, Health, and Growth. Turn bars red if insects are present. Include 'Harvest' CTA button when growth is 100%.",
+    "factories": "Split view. Left: 2 Factory locations with processing queue countdowns (JetBrains Mono font for timers). Right: 6 Crafting Recipes with required materials.",
+    "market": "Financial terminal look. Large line charts showing price fluctuations over time. Use high contrast text. Green for price up, red for price down.",
+    "statistics": "Player level and XP bar at the top. Grid of lifetime stats (total crafted, total sold, taxes paid).",
+    "notifications": "Dedicated log view of past alerts, and real-time popups using Sonner."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure all text over the dark/void backgrounds passes APCA contrast ratios. Avoid grey-on-grey.",
+    "motion": "Use Framer Motion for smooth tab transitions and queue countdown pulses. Respect prefers-reduced-motion.",
+    "testing_attributes": "All interactive elements MUST include data-testid. Examples: data-testid='nav-market', data-testid='craft-hash-button', data-testid='plant-water-btn'."
+  },
+  "instructions_to_main_agent": [
+    "Do not use generic blue or purple for active states. Stick strictly to the Cyber Green / Neon Emerald palette.",
+    "Use Tailwind arbitrary values if necessary for precise colors, e.g., bg-[#050505].",
+    "When building the layout, remember this is a Game NUI Laptop. It should have a defined width/height or be full screen, acting as a portal within the game.",
+    "For the laptop background, use the hero_background image with a heavy black overlay to ensure data readability.",
+    "Use JetBrains Mono for all numbers (timers, prices, levels, XP) to give it a technical, data-driven feel.",
+    "Apply 'data-testid' to every button, link, and input.",
+    "Do not create dummy placeholder images. Only use the media URLs provided in this document.",
+    "Install required dependencies: framer-motion, lucide-react, recharts, sonner, and fonts if needed."
+  ]
+}

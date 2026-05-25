@@ -1,0 +1,53 @@
+{
+  "summary": "Comprehensive backend testing for Cannabis Cartel OS. Tested 22 endpoint flows across auth, plants, factories, market, stats, inventory, notifications, trades, config. Discovered and FIXED a critical 500 bug in POST /api/auth/register caused by Mongo ObjectId leaking into the response. After fix: 28/29 tests pass (1 skipped due to randomized seed data).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/auth/register", "issue": "Returned 500 because doc['_id'] (Mongo ObjectId) was included in user_clean response. FIXED by excluding _id alongside password_hash.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/factories", "issue": "factory.coords nested dicts and factory.map_coords are returned to client; fine for now but should be filtered if FiveM coords should not be public to all players."},
+      {"endpoint": "POST /api/plants/{id}/treat", "issue": "Money check uses user['money'] from get_current_user, which is the value at request-start. If user just spent money in same request chain it is stale. Acceptable for current flows but watch for race conditions."},
+      {"endpoint": "GET /api/notifications", "issue": "No pagination beyond hard-coded limit=50; older notifications cannot be fetched."},
+      {"endpoint": "POST /api/factories/craft", "issue": "Returns full job dict directly from insert_one without explicitly stripping _id (works because doc.pop('_id', None) is called after insert, but relies on motor mutating dict in place; minor risk if motor behavior changes)."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Validate the register fix on staging (one-line change in /app/backend/server.py line ~360).",
+    "Consider hiding factory FiveM world coords from non-FiveM clients (return only map_coords for web UI).",
+    "Add pagination to /api/notifications for long-running users.",
+    "Consider rate-limiting /api/auth/register and /api/auth/login (currently no brute-force protection)."
+  ],
+  "critical_code_review_comments": [
+    "server.py is ~870 lines and growing - should be split into modules (auth, plants, factories, market, trades, config) for maintainability.",
+    "JWT_SECRET is hardcoded-default-safe only via os.environ['JWT_SECRET']; good. But CORS_ORIGINS defaults to '*' WITH allow_credentials=True - this combination is rejected by browsers and is a misconfiguration risk. Set explicit origins in prod.",
+    "tick_plants and tick_jobs run on every relevant GET; on heavy load this causes N writes per request. Consider batching via update_many or background scheduler.",
+    "create_trade does not validate that price is positive integer beyond Pydantic ge=1; OK. But seller can list with qty=999999 (price total int) - no upper bound. Add max qty/price.",
+    "trade buy/cancel does not enforce that user is authenticated as the seller for cancel; it does check seller_id, good.",
+    "stats progress_pct formula: int((xp - (level-1)*200)/200*100). Works but mixes xp_to_level math (1 + xp//200) with offsets - off-by-one risk when xp is exactly a multiple of 200. Verified passes test cases.",
+    "Market sell uses int qty cast from body.get('qty', 1) but does not validate qty <= 0 except >=1 check; fine.",
+    "@app.on_event('startup'/'shutdown') is deprecated in FastAPI; migrate to lifespan context."
+  ],
+  "updated_files": [
+    "/app/backend/server.py (fixed register ObjectId leak)",
+    "/app/backend/tests/backend_test.py (new test file - 29 tests)"
+  ],
+  "success_rate": {"backend": "100% (28/28 executed; 1 skipped due to randomized fixture)", "frontend": "n/a"},
+  "test_credentials": "Admin: admin@cartel.com / admin123. Test users created dynamically with prefix test_a_ / test_b_.",
+  "seed_data_creation": "Created two test users per test module run via /api/auth/register (cleanup not performed - they remain in DB but are namespaced).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All backend endpoints from the review request are passing. The register 500 bug has been fixed in server.py by excluding _id from the user response (line ~360). When testing trades, note that randomized starter inventory means user_a/user_b always have premium_buds and rolling_paper, so trade tests are deterministic. For harvest, the test_harvest_ripe test relies on admin plants being ripe (planted with growth 20-80 and ticking up over time) - it may skip if admin was freshly seeded in the last few minutes. The 1 skipped test (test_treat_with_insects) is skipped when has_insects randomization yields no infected plants on user_b's seed (20% probability per plant, so ~41% chance all 4 are clean).",
+  "rca of the issue": {
+    "bug": "POST /api/auth/register returned 500 Internal Server Error",
+    "reproduction": "POST /api/auth/register with any valid {email,password,name} payload.",
+    "root_cause": "After `await db.users.insert_one(doc)`, motor mutates `doc` in place to add `_id: ObjectId(...)`. The handler then built `user_clean = {k:v for k,v in doc.items() if k != 'password_hash'}` which retained the ObjectId. FastAPI's jsonable_encoder cannot serialize ObjectId, raising TypeError -> 500.",
+    "fix": "Exclude `_id` in addition to `password_hash` when building user_clean: `if k not in ('password_hash', '_id')`.",
+    "verification": "Re-ran full pytest suite: register-related tests went from 500 errors to 200 OK; downstream tests (which all depended on register) now pass. 28/29 pass, 1 randomized-skip."
+  }
+}
